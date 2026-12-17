@@ -199,6 +199,7 @@ function login(){
     <h2>用學號登入</h2>
     <div class="field"><label for="sid">學號</label><input id="sid" class="big" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="例如：111414001"></div>
     <button class="btn" id="go">登入</button><div class="err" id="e"></div>
+    <a class="btn ghost" href="score.html" style="text-decoration:none;text-align:center">查看我的學期表現</a>
   </div>`;
   const go = async () => {
     const v = $("#sid").value.trim(); if(!v) return;
@@ -221,7 +222,7 @@ async function student(){
 }
 function shell(){
   stopTimers();
-  app.innerHTML = `<div class="top"><div class="brand">教育心理學期末報告<small>${esc(S.me.name)}</small></div><button class="linkbtn" id="out">登出</button></div>
+  app.innerHTML = `<div class="top"><div class="brand">教育心理學期末報告<small>${esc(S.me.name)}</small></div><div style="display:flex;gap:8px;align-items:center"><a class="btn ghost sm" href="score.html" style="text-decoration:none">我的學期表現</a><button class="linkbtn" id="out">登出</button></div></div>
   <div class="tabs">${[["slot","登記時段"],["card","我的報告卡"],["live","聽報告留言"]].map(([k,t])=>`<button data-t="${k}" class="${S.tab===k?"on":""}">${t}</button>`).join("")}</div>
   <div id="body" style="display:flex;flex-direction:column;gap:14px"></div>`;
   $("#out").onclick = () => { store.del("fp_sid"); S.tab = null; login(); };
