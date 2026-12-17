@@ -74,7 +74,6 @@ function show(id, r){
   <div class="card"><div class="lbl" style="margin-bottom:8px">課堂出席與表現</div>
     <div class="big"><div><b>${r.ticks}</b><span>課堂加分次數</span></div><div><b>${r.missed}</b><span>未到課節數<br>（含缺課、曠課）</span></div></div>
     <div class="note">加分次數：課堂發言、搶答、Padlet 回覆、口頭發表留言等，每次一個。出缺席以學校 iNTUE 系統紀錄為準。</div></div>
-  <div class="note" style="text-align:center">如有疑問，請於查詢截止前來信。</div>
   <button class="ghost" onclick="showForm()">離開</button>`;
 }
 rpc("es_open_until").then(u => {
