@@ -533,7 +533,9 @@ async function enter(tok){
   catch(e){ S.scanErr = say(e); S.tab = "live"; }
   student();
 }
-if(qs.has("host")) host(); else if(qs.get("t")) enter(qs.get("t")); else student();
+// 2026-12-18：掃不到 QR 的學生，老師在資料庫補發綁定本人學號的入場證，用 ?p=<入場證id> 連結帶入
+function grant(p){ history.replaceState(null, "", location.pathname); store.set("fp_pass", {pass:p, until:new Date(Date.now()+4*3600e3).toISOString()}); S.tab = "live"; student(); }
+if(qs.has("host")) host(); else if(qs.get("t")) enter(qs.get("t")); else if(qs.get("p")) grant(qs.get("p")); else student();
 </script>
 </body>
 </html>
