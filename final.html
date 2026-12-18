@@ -213,6 +213,7 @@ async function student(){
   S.sid = store.get("fp_sid"); if(!S.sid) return login();
   try{ [S.me, S.board] = await Promise.all([rpc("fp_my",{p_sid:S.sid}), rpc("fp_board")]); }
   catch(e){ if(e.message==="not_on_roster"){ store.del("fp_sid"); return login(); } app.innerHTML = `<div class="panel err">連線失敗，請重新整理。</div>`; return; }
+  if(!pass()){ try{ const g = await rpc("fp_granted",{p_sid:S.sid}); if(g) store.set("fp_pass",{pass:g, until:new Date(Date.now()+4*3600e3).toISOString()}); }catch(e){} }   // 老師補發的入場證，本人登入自動帶入
   if(pass() && !S.me.checked_at){ try{ S.me = await rpc("fp_bind",{p_pass:pass(),p_sid:S.sid}); }catch(e){ S.scanErr = say(e); if(e.message!=="pass_other") store.del("fp_pass"); } }
   if(!S.tab){
     const today = new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Taipei"});
